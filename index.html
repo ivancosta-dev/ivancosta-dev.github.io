@@ -278,7 +278,7 @@
       .post h3 { font-size: 16.5px; font-weight: 700; margin: 0 0 4px; }
       .post p { color: var(--muted); font-size: 14.5px; margin: 0; }
       .post .arrow { margin-left: auto; color: var(--muted); flex: none; margin-top: 4px; }
-      .post .thumb { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; flex: none; }
+      .post .thumb { width: 120px; height: 80px; object-fit: cover; border-radius: 8px; flex: none; } @media (max-width: 720px) { .post { flex-direction: column; gap: 12px; padding: 16px; } .post .thumb { width: 100%; height: 150px; } .post .arrow { display: none; } }
 
       /* Education */
       .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
@@ -562,7 +562,7 @@
         <div class="sec-head"><span class="num">05</span><h2>Conteúdo técnico</h2></div>
         <div class="post-list">
           <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7535752362401939456/" target="_blank" rel="noopener">
-            <span class="kind">CARROSSEL</span>
+            <img class="thumb" src="acessibilidade-cover.png" alt="Capa do carrossel Acessibilidade na prática"><span class="kind">CARROSSEL</span>
             <div>
               <h3>Acessibilidade na prática</h3>
               <p>Carrossel em 6 slides sobre o trabalho de acessibilidade em um projeto Angular de grande porte — publicado no LinkedIn.</p>
@@ -570,7 +570,7 @@
             <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
           <a class="post" href="https://www.linkedin.com/newsletters/7535766563937972226/" target="_blank" rel="noopener">
-            <span class="kind">NEWSLETTER</span>
+            <img class="thumb" src="newsletter-cover.png" alt="Logo da newsletter Angular na prática"><span class="kind">NEWSLETTER</span>
             <div>
               <h3>Angular na prática</h3>
               <p>Minha newsletter quinzenal no LinkedIn: dicas, boas práticas e aprendizados reais do dia a dia com Angular, Vue e front-end.</p>
@@ -587,7 +587,7 @@
             <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/>            </svg>
           </a>
           <a class="post" href="https://www.linkedin.com/in/ivancosta-dev/" target="_blank" rel="noopener">
-            <span class="kind">LINKEDIN</span>
+            <img class="thumb" src="linkedin-posts-cover.png" alt="Ilustração sobre Angular moderno"><span class="kind">LINKEDIN</span>
             <div>
               <h3>Posts sobre Angular moderno</h3>
               <p>Migração 16 → 21, zoneless, o novo <em>@let</em> e os aprendizados de manter um monorepo grande — no meu perfil do LinkedIn.</p>
@@ -595,7 +595,7 @@
             <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
           <a class="post" href="https://github.com/ivancosta-dev" target="_blank" rel="noopener">
-            <span class="kind">GITHUB</span>
+            <img class="thumb" src="github-cover.png" alt="Ilustração sobre código e experimentos"><span class="kind">GITHUB</span>
             <div>
               <h3>Código e experimentos</h3>
               <p>Repositórios, estudos e experimentos com Angular, Vue e TypeScript no meu GitHub.</p>
