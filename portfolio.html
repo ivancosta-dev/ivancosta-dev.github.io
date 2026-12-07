@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Portfólio de Ivan Felipe Alves Costa — Especialista Front-end Sênior. Angular, Vue 3, TypeScript, micro-frontends, monorepos Nx e Design Systems." />
+    <link rel="icon" href="data:," />
+    <title>Ivan Felipe Alves Costa — Especialista Front-end</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fbfbfa;
+        --surface: #ffffff;
+        --surface-2: #f2f2ef;
+        --ink: #17191d;
+        --muted: #5b6068;
+        --line: #e3e3de;
+        --accent: #bc2417;
+        --accent-soft: #fbeae8;
+        --accent-ink: #ffffff;
+        --code-bg: #14171c;
+        --code-ink: #d7dce3;
+        --code-dim: #7d8590;
+        --code-key: #ff7b72;
+        --code-str: #a5d6a7;
+        --code-fn: #82aaff;
+        --radius: 14px;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1114;
+          --surface: #171a1f;
+          --surface-2: #1d2127;
+          --ink: #eceef1;
+          --muted: #9aa1ab;
+          --line: #262b33;
+          --accent: #ff6a5c;
+          --accent-soft: #2b1a17;
+          --accent-ink: #17110f;
+          --code-bg: #0b0d10;
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--accent); }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+
+      /* ---------- Nav ---------- */
+      header.nav {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; min-height: 60px;
+      }
+      .brand {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 600; font-size: 15px; color: var(--ink);
+        text-decoration: none; white-space: nowrap;
+      }
+      .brand span { color: var(--accent); }
+      nav.links { display: flex; flex-wrap: wrap; gap: 2px; }
+      nav.links a {
+        color: var(--muted); text-decoration: none; font-size: 14.5px; font-weight: 500;
+        padding: 10px 11px; border-radius: 8px; min-height: 40px;
+        display: inline-flex; align-items: center;
+      }
+      nav.links a:hover { color: var(--ink); background: var(--surface-2); }
+      @media (max-width: 720px) {
+        nav.links a { padding: 10px 8px; font-size: 14px; }
+        nav.links a.hide-sm { display: none; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 64px 0 30px; }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px; align-items: center;
+      }
+      @media (max-width: 860px) {
+        .hero { padding: 44px 0 20px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      }
+      .status {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 500;
+        color: var(--accent); background: var(--accent-soft);
+        border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+        padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+      }
+      .status::before {
+        content: ""; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--accent);
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 58px); line-height: 1.05;
+        font-weight: 800; letter-spacing: -0.02em; margin: 0 0 14px;
+      }
+      .role {
+        font-size: clamp(19px, 2.6vw, 24px); font-weight: 600;
+        color: var(--ink); margin: 0 0 16px; line-height: 1.35;
+      }
+      .role em { font-style: normal; color: var(--accent); }
+      .lede { color: var(--muted); font-size: 17.5px; margin: 0 0 28px; max-width: 34em; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 9px;
+        min-height: 46px; padding: 10px 20px; border-radius: 10px;
+        font-weight: 600; font-size: 15.5px; text-decoration: none;
+        border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+        cursor: pointer; font-family: inherit;
+      }
+      .btn:hover { border-color: var(--muted); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.primary:hover { filter: brightness(1.08); }
+      .btn svg { width: 18px; height: 18px; flex: none; }
+      .hero-meta {
+        margin-top: 26px; font-family: "JetBrains Mono", monospace;
+        font-size: 13px; color: var(--muted);
+      }
+
+      /* Code window */
+      .code-window {
+        background: var(--code-bg); border-radius: var(--radius);
+        border: 1px solid var(--line); overflow: hidden;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.14);
+      }
+      .code-bar {
+        display: flex; align-items: center; gap: 7px;
+        padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .code-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+      .code-bar i:nth-child(1) { background: #ff5f57; }
+      .code-bar i:nth-child(2) { background: #febc2e; }
+      .code-bar i:nth-child(3) { background: #28c840; }
+      .code-bar span {
+        margin-left: 8px; font-family: "JetBrains Mono", monospace;
+        font-size: 12px; color: var(--code-dim);
+      }
+      .code-window pre {
+        margin: 0; padding: 18px 20px 20px; overflow-x: auto;
+        font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.75;
+        color: var(--code-ink);
+      }
+      @media (max-width: 720px) {
+        .code-window pre { font-size: 12px; padding: 14px 16px 16px; }
+      }
+      .tok-k { color: var(--code-key); }
+      .tok-s { color: var(--code-str); }
+      .tok-f { color: var(--code-fn); }
+      .tok-c { color: var(--code-dim); font-style: italic; }
+
+      /* ---------- Stats ---------- */
+      .stats {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        gap: 14px; margin: 46px 0 6px;
+      }
+      @media (max-width: 860px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px;
+      }
+      .stat b {
+        display: block; font-size: 27px; font-weight: 800;
+        letter-spacing: -0.01em; line-height: 1.15;
+      }
+      .stat b span { color: var(--accent); }
+      .stat small { color: var(--muted); font-size: 13.5px; line-height: 1.45; display: block; margin-top: 5px; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 52px 0 6px; scroll-margin-top: 76px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; }
+      .sec-head .num {
+        font-family: "JetBrains Mono", monospace; font-size: 13px;
+        color: var(--accent); font-weight: 600;
+      }
+      h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.015em; margin: 0; }
+      .sec-head::after {
+        content: ""; flex: 1; height: 1px; background: var(--line);
+        align-self: center;
+      }
+      .prose { max-width: 46em; color: var(--muted); }
+      .prose p { margin: 0 0 14px; }
+      .prose strong { color: var(--ink); font-weight: 600; }
+
+      /* Experience */
+      .job {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 26px 28px; margin-bottom: 16px;
+      }
+      .job-top {
+        display: flex; flex-wrap: wrap; justify-content: space-between;
+        gap: 6px 18px; align-items: baseline; margin-bottom: 4px;
+      }
+      .job h3 { font-size: 19px; font-weight: 700; margin: 0; }
+      .job .when {
+        font-family: "JetBrains Mono", monospace; font-size: 13px;
+        color: var(--accent); font-weight: 500; white-space: nowrap;
+      }
+      .job .where { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+      .job ul { margin: 0; padding-left: 20px; color: var(--muted); }
+      .job li { margin-bottom: 7px; }
+      .job li strong { color: var(--ink); font-weight: 600; }
+      .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+      .tag {
+        font-family: "JetBrains Mono", monospace; font-size: 12px;
+        background: var(--surface-2); color: var(--muted);
+        padding: 4px 10px; border-radius: 999px;
+      }
+
+      /* Stack */
+      .stack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (max-width: 720px) { .stack-grid { grid-template-columns: 1fr; } }
+      .stack-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px 24px;
+      }
+      .stack-card h3 {
+        font-size: 15px; font-weight: 700; margin: 0 0 12px;
+        display: flex; align-items: center; gap: 9px;
+      }
+      .stack-card h3 svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+      .stack-card ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+      .stack-card li {
+        font-size: 14px; font-weight: 500; padding: 5px 12px;
+        border: 1px solid var(--line); border-radius: 999px; color: var(--ink);
+      }
+
+      /* Highlights */
+      .hl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (max-width: 720px) { .hl-grid { grid-template-columns: 1fr; } }
+      .hl {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 24px;
+      }
+      .hl .metric {
+        font-size: 30px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.1;
+      }
+      .hl .metric span { color: var(--accent); }
+      .hl h3 { font-size: 16.5px; font-weight: 700; margin: 10px 0 7px; }
+      .hl p { color: var(--muted); font-size: 15px; margin: 0; }
+
+      /* Content / writing */
+      .post-list { display: grid; gap: 12px; }
+      .post {
+        display: flex; gap: 16px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px 22px;
+        text-decoration: none; color: var(--ink);
+      }
+      .post:hover { border-color: var(--muted); }
+      .post .kind {
+        font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600;
+        color: var(--accent); background: var(--accent-soft);
+        padding: 4px 9px; border-radius: 6px; white-space: nowrap; margin-top: 2px;
+      }
+      .post h3 { font-size: 16.5px; font-weight: 700; margin: 0 0 4px; }
+      .post p { color: var(--muted); font-size: 14.5px; margin: 0; }
+      .post .arrow { margin-left: auto; color: var(--muted); flex: none; margin-top: 4px; }
+
+      /* Education */
+      .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      @media (max-width: 720px) { .edu-grid { grid-template-columns: 1fr; } }
+      .edu {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 22px 24px;
+      }
+      .edu h3 { font-size: 17px; font-weight: 700; margin: 0 0 3px; }
+      .edu p { color: var(--muted); margin: 0; font-size: 15px; }
+      .edu .year {
+        font-family: "JetBrains Mono", monospace; font-size: 12.5px;
+        color: var(--accent); font-weight: 600; display: block; margin-bottom: 8px;
+      }
+      .langs { margin-top: 14px; color: var(--muted); font-size: 15px; }
+      .langs strong { color: var(--ink); }
+
+      /* Contact */
+      .contact {
+        margin: 56px 0 0; background: var(--code-bg); color: var(--code-ink);
+        border-radius: 18px; padding: 42px 36px;
+      }
+      @media (max-width: 720px) { .contact { padding: 32px 24px; } }
+      .contact h2 { color: #fff; font-size: 30px; margin-bottom: 10px; }
+      .contact p { color: #a7b0bc; max-width: 36em; margin: 0 0 26px; }
+      .contact .cta-row .btn {
+        background: transparent; border-color: rgba(255,255,255,0.25); color: #fff;
+      }
+      .contact .cta-row .btn:hover { border-color: rgba(255,255,255,0.6); }
+      .contact .cta-row .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .contact .cta-row .btn.primary { color: #17110f; }
+      }
+      .copy-note {
+        font-family: "JetBrains Mono", monospace; font-size: 12.5px;
+        color: #8b95a3; margin-top: 16px; min-height: 18px;
+      }
+
+      footer {
+        padding: 34px 0 44px; margin-top: 56px;
+        border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
+        color: var(--muted); font-size: 14px;
+      }
+      footer .mono { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#inicio">ivan<span>.</span>dev</a>
+        <nav class="links" aria-label="Seções do portfólio">
+          <a href="#sobre">Sobre</a>
+          <a href="#experiencia">Experiência</a>
+          <a href="#stack" class="hide-sm">Stack</a>
+          <a href="#destaques">Destaques</a>
+          <a href="#formacao" class="hide-sm">Formação</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- HERO -->
+      <div class="hero" id="inicio">
+        <div class="hero-grid">
+          <div>
+            <span class="status">Aberto a oportunidades · 100% remoto (Brasil)</span>
+            <h1>Ivan Felipe<br />Alves Costa</h1>
+            <p class="role">Especialista Front-end Sênior — <em>Angular</em>, <em>Vue 3</em> e <em>TypeScript</em></p>
+            <p class="lede">
+              Construo aplicações web em escala para o mercado financeiro: micro-frontends,
+              monorepos com Nx e Design Systems. Liderei a migração de um grande projeto
+              de Angular 16 para 21 e o trabalho de acessibilidade que veio depois dela.
+            </p>
+            <div class="cta-row">
+              <a class="btn primary" href="https://www.linkedin.com/in/ifac-ti" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+                LinkedIn
+              </a>
+              <a class="btn" href="https://github.com/ifac0" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+              <a class="btn" href="mailto:ivanfelipealves@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                E-mail
+              </a>
+            </div>
+            <p class="hero-meta">Vitória de Santo Antão · PE — trabalhando remoto para todo o Brasil</p>
+          </div>
+
+          <div class="code-window" aria-hidden="true">
+            <div class="code-bar"><i></i><i></i><i></i><span>ivan.component.ts</span></div>
+            <pre><code><span class="tok-k">import</span> { Component, signal }
+  <span class="tok-k">from</span> <span class="tok-s">'@angular/core'</span>;
+
+<span class="tok-c">// Especialista front-end, foco em escala</span>
+<span class="tok-f">@Component</span>({
+  selector: <span class="tok-s">'app-ivan'</span>,
+  template: <span class="tok-s">`&lt;perfil /&gt;`</span>,
+})
+<span class="tok-k">export class</span> <span class="tok-f">IvanComponent</span> {
+  stack = [
+    <span class="tok-s">'Angular 21'</span>, <span class="tok-s">'Vue 3'</span>, <span class="tok-s">'TypeScript'</span>,
+  ];
+  arquitetura = [
+    <span class="tok-s">'Micro-frontends'</span>, <span class="tok-s">'Nx'</span>,
+    <span class="tok-s">'Design Systems'</span>,
+  ];
+  foco = <span class="tok-f">signal</span>(<span class="tok-s">'performance + a11y'</span>);
+  remoto = <span class="tok-k">true</span>;
+}</code></pre>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <b>v2 <span>→</span> v21</b>
+            <small>Trajetória com Angular, da versão 2 à atual</small>
+          </div>
+          <div class="stat">
+            <b>45 <span>→</span> 5 min</b>
+            <small>Tempo de pipeline de CI após otimização</small>
+          </div>
+          <div class="stat">
+            <b>214</b>
+            <small>Arquivos de teste migrados de Jest para Vitest</small>
+          </div>
+          <div class="stat">
+            <b>11</b>
+            <small>Projetos mantidos em monorepo com Nx</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOBRE -->
+      <section id="sobre">
+        <div class="sec-head"><span class="num">01</span><h2>Sobre</h2></div>
+        <div class="prose">
+          <p>
+            Sou especialista em desenvolvimento front-end, com domínio avançado de
+            <strong>Angular (do v2 ao v21)</strong> e <strong>Vue 3</strong>, e experiência sólida em
+            arquiteturas de <strong>micro-frontends</strong>, <strong>monorepos com Nx</strong> e
+            <strong>Design Systems</strong> — o tipo de base que permite vários times entregarem
+            no mesmo produto sem pisar no pé um do outro.
+          </p>
+          <p>
+            Desde 2021 atuo na <strong>Santander Corretora / Toro Investimentos</strong>, onde conduzi
+            uma grande refatoração do projeto principal: a migração do Angular 16 para o 21
+            atravessando várias arquiteturas, com o retrabalho de CSS customizado sobre o
+            Angular Material — e, na sequência, a frente de <strong>acessibilidade</strong> do projeto.
+            Antes disso, passei por fintechs em crescimento acelerado, como <strong>PayShopX</strong> e
+            <strong>Justa</strong>, onde o front-end precisava acompanhar o ritmo do negócio.
+          </p>
+          <p>
+            Também escrevo sobre front-end no LinkedIn — migração de Angular, zoneless,
+            acessibilidade na prática — e assino a newsletter quinzenal
+            <strong>“Angular na prática”</strong>. Busco oportunidades <strong>100% remotas no Brasil</strong>,
+            em times onde arquitetura e qualidade de entrega importam.
+          </p>
+        </div>
+      </section>
+
+      <!-- EXPERIÊNCIA -->
+      <section id="experiencia">
+        <div class="sec-head"><span class="num">02</span><h2>Experiência</h2></div>
+
+        <article class="job">
+          <div class="job-top">
+            <h3>Especialista em Desenvolvimento de Software — Front-end</h3>
+            <span class="when">set 2021 — presente</span>
+          </div>
+          <p class="where">Santander Corretora / Toro Investimentos (via Alle Invest) · Remoto</p>
+          <ul>
+            <li><strong>Migração Angular 16 → 21</strong> de um grande projeto, atravessando várias arquiteturas, incluindo a refatoração do CSS customizado sobre o Angular Material.</li>
+            <li><strong>Pipeline de CI de 45 para 5 minutos</strong>, com reorganização de builds e testes no monorepo.</li>
+            <li><strong>Migração da suíte de testes de Jest para Vitest</strong>: 11 projetos e 214 arquivos de teste.</li>
+            <li>Frente de <strong>acessibilidade (WCAG)</strong> do projeto após a migração, incorporando práticas acessíveis ao Design System.</li>
+            <li>Arquitetura de <strong>micro-frontends e monorepo Nx</strong> sustentando múltiplos times no mesmo produto.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Angular 21</span><span class="tag">TypeScript</span><span class="tag">Nx</span>
+            <span class="tag">Micro-frontends</span><span class="tag">Angular Material</span>
+            <span class="tag">Vitest</span><span class="tag">Acessibilidade</span>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-top">
+            <h3>Desenvolvedor Front-end</h3>
+            <span class="when">antes de 2021</span>
+          </div>
+          <p class="where">Fintechs — PayShopX e Justa</p>
+          <ul>
+            <li>Desenvolvimento front-end em <strong>startups do setor de pagamentos</strong>, em produtos usados diariamente por lojistas e consumidores.</li>
+            <li>Experiência com ciclos curtos de entrega e produtos em crescimento acelerado — a base da minha atuação com performance e manutenibilidade.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Angular</span><span class="tag">Vue</span><span class="tag">Pagamentos</span><span class="tag">Startups</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- STACK -->
+      <section id="stack">
+        <div class="sec-head"><span class="num">03</span><h2>Stack e habilidades</h2></div>
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Frameworks e linguagem
+            </h3>
+            <ul>
+              <li>Angular (v2–v21)</li><li>Vue 3</li><li>TypeScript</li>
+              <li>JavaScript</li><li>RxJS</li><li>HTML &amp; CSS</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              Arquitetura
+            </h3>
+            <ul>
+              <li>Micro-frontends</li><li>Monorepos com Nx</li>
+              <li>Design Systems</li><li>Angular Material</li><li>Zoneless</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Qualidade e testes
+            </h3>
+            <ul>
+              <li>Vitest</li><li>Jest</li><li>Acessibilidade · WCAG</li>
+              <li>CI/CD</li><li>Testes unitários</li>
+            </ul>
+          </div>
+          <div class="stack-card">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              Forma de trabalhar
+            </h3>
+            <ul>
+              <li>100% remoto</li><li>Migrações de grande porte</li>
+              <li>Refatoração de legado</li><li>Conteúdo técnico no LinkedIn</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESTAQUES -->
+      <section id="destaques">
+        <div class="sec-head"><span class="num">04</span><h2>Destaques do trabalho</h2></div>
+        <div class="hl-grid">
+          <div class="hl">
+            <div class="metric">16 <span>→</span> 21</div>
+            <h3>Migração de Angular em produção</h3>
+            <p>Grande refatoração do projeto principal da corretora, versão a versão, atravessando arquiteturas diferentes — com a suíte de testes garantindo cada passo.</p>
+          </div>
+          <div class="hl">
+            <div class="metric">−89<span>%</span></div>
+            <h3>Pipeline de CI: 45 → 5 minutos</h3>
+            <p>Feedback de build quase imediato para o time, com reorganização do pipeline e da estratégia de testes no monorepo.</p>
+          </div>
+          <div class="hl">
+            <div class="metric">214 <span>arquivos</span></div>
+            <h3>Jest → Vitest sem parar o time</h3>
+            <p>Migração completa da suíte de testes em 11 projetos, mantendo a cobertura e acelerando a execução local e no CI.</p>
+          </div>
+          <div class="hl">
+            <div class="metric">WCAG</div>
+            <h3>Acessibilidade como frente contínua</h3>
+            <p>Depois da migração, a acessibilidade virou frente permanente do projeto — tema que também levo para o conteúdo que publico no LinkedIn.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTEÚDO -->
+      <section id="conteudo">
+        <div class="sec-head"><span class="num">05</span><h2>Conteúdo técnico</h2></div>
+        <div class="post-list">
+          <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7535752362401939456/" target="_blank" rel="noopener">
+            <span class="kind">CARROSSEL</span>
+            <div>
+              <h3>Acessibilidade na prática</h3>
+              <p>Carrossel em 6 slides sobre o trabalho de acessibilidade em um projeto Angular de grande porte — publicado no LinkedIn.</p>
+            </div>
+            <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="post" href="https://www.linkedin.com/newsletters/7535766563937972226/" target="_blank" rel="noopener">
+            <span class="kind">NEWSLETTER</span>
+            <div>
+              <h3>Angular na prática</h3>
+              <p>Minha newsletter quinzenal no LinkedIn: dicas, boas práticas e aprendizados reais do dia a dia com Angular, Vue e front-end.</p>
+            </div>
+            <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="post" href="https://www.linkedin.com/in/ifac-ti" target="_blank" rel="noopener">
+            <span class="kind">LINKEDIN</span>
+            <div>
+              <h3>Posts sobre Angular moderno</h3>
+              <p>Migração 16 → 21, zoneless, o novo <em>@let</em> e os aprendizados de manter um monorepo grande — no meu perfil do LinkedIn.</p>
+            </div>
+            <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a class="post" href="https://github.com/ifac0" target="_blank" rel="noopener">
+            <span class="kind">GITHUB</span>
+            <div>
+              <h3>Código e experimentos</h3>
+              <p>Repositórios, estudos e experimentos com Angular, Vue e TypeScript no meu GitHub.</p>
+            </div>
+            <svg class="arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- FORMAÇÃO -->
+      <section id="formacao">
+        <div class="sec-head"><span class="num">06</span><h2>Formação</h2></div>
+        <div class="edu-grid">
+          <div class="edu">
+            <span class="year">2022 · MBA</span>
+            <h3>Engenharia de Software</h3>
+            <p>Faculdade Metropolitana</p>
+          </div>
+          <div class="edu">
+            <span class="year">2018 · BACHARELADO</span>
+            <h3>Sistemas de Informação</h3>
+            <p>Universidade Federal de Pernambuco (UFPE)</p>
+          </div>
+        </div>
+        <p class="langs"><strong>Idiomas:</strong> Português (nativo) · Inglês (básico, em evolução)</p>
+      </section>
+
+      <!-- CONTATO -->
+      <div class="contact" id="contato">
+        <h2>Vamos conversar?</h2>
+        <p>
+          Estou aberto a oportunidades de front-end <strong style="color:#fff">100% remotas no Brasil</strong> —
+          Angular, Vue ou TypeScript, em produtos que precisam escalar. O caminho mais rápido
+          é o LinkedIn ou o e-mail abaixo.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://www.linkedin.com/in/ifac-ti" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>
+            Chamar no LinkedIn
+          </a>
+          <button class="btn" type="button" id="copyEmail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar e-mail
+          </button>
+          <a class="btn" href="https://github.com/ifac0" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.298 24 12c0-6.627-5.373-12-12-12"/></svg>
+            GitHub
+          </a>
+        </div>
+        <p class="copy-note" id="copyNote" aria-live="polite"></p>
+      </div>
+
+      <footer>
+        <span>© 2026 Ivan Felipe Alves Costa</span>
+        <span class="mono">Angular · Vue 3 · TypeScript — Vitória de Santo Antão, PE</span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var btn = document.getElementById('copyEmail');
+        var note = document.getElementById('copyNote');
+        var email = 'ivanfelipealves@gmail.com';
+        btn.addEventListener('click', function () {
+          function done() { note.textContent = 'E-mail copiado: ' + email; }
+          function fallback() {
+            note.textContent = 'E-mail: ' + email;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, fallback);
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { fallback(); }
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
